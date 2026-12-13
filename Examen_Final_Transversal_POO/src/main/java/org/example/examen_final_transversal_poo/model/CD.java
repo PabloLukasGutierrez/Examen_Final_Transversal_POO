@@ -13,14 +13,14 @@ public class CD extends Disco implements DisponibleReserva{
     }
 
     public CD(int cantidadDisco, String tipoEstuche) {
-        this.cantidadDisco = cantidadDisco;
-        TipoEstuche = tipoEstuche;
+        setCantidadDisco(cantidadDisco);
+        setTipoEstuche(tipoEstuche);
     }
 
     public CD(String codigo, String titulo, String autor, int anio_lanzamiento, int precio_base, int cantidadDisco, String tipoEstuche) {
         super(codigo, titulo, autor, anio_lanzamiento, precio_base);
-        this.cantidadDisco = cantidadDisco;
-        TipoEstuche = tipoEstuche;
+        setCantidadDisco(cantidadDisco);
+        setTipoEstuche(tipoEstuche);
     }
 
     public int getCantidadDisco() {
@@ -44,7 +44,7 @@ public class CD extends Disco implements DisponibleReserva{
             throw new IllegalArgumentException("El tipo de estuche no puede estar vacio");
         }
         List<String> opcionesValidas  = Arrays.asList("Jewel Case, Digipak,Boxset");
-        if (opcionesValidas.contains(tipoEstuche)) {
+        if (!opcionesValidas.contains(tipoEstuche)) {
             throw new IllegalArgumentException("El tipo de estuche debe ser Jewel Case, Digipak o Boxset");
         }
 
