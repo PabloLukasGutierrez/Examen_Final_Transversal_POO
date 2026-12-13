@@ -85,9 +85,6 @@ public class Controller {
         cmbTipo.getSelectionModel().select(0);
 
 
-        cmbTipo.getItems().addAll("CD", "Vinilo");
-        cmbEstado.getItems().addAll("Nuevo", "Usado");
-        cmbTipoEstuche.getItems().addAll("Jewel Case", "Digipak", "Slim");
     }
 
     @FXML
