@@ -1,4 +1,4 @@
-package org.example.examen_final_transversal_poo.controller;
+package org.example.examen_final_transversal_poo.Controller;
 
 import javafx.scene.control.Alert;
 
