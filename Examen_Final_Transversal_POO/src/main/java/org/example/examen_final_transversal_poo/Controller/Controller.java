@@ -1,5 +1,7 @@
 package org.example.examen_final_transversal_poo.controller;
 
+import javafx.beans.property.SimpleObjectProperty;
+import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -70,25 +72,25 @@ public class Controller {
     @FXML
     private TableView<Disco> tblDiscos;
     @FXML
-    private TableColumn<Object, String> colCodigo;
+    private TableColumn<Disco, String> colCodigo;
     @FXML
-    private TableColumn<Object, String> colAutor;
+    private TableColumn<Disco, String> colAutor;
     @FXML
-    private TableColumn<Object, Integer> colAnio;
+    private TableColumn<Disco, Integer> colAnio;
     @FXML
-    private TableColumn<Object, Double> colPrecioBase;
+    private TableColumn<Disco, Double> colPrecioBase;
     @FXML
-    private TableColumn<Object, String> colEstado;
+    private TableColumn<Disco, String> colEstado;
     @FXML
-    private TableColumn<Object, Integer> colCantidadDiscos;
+    private TableColumn<Disco, Integer> colCantidadDiscos;
     @FXML
-    private TableColumn<Object, String> colTipoEstuche;
+    private TableColumn<Disco, String> colTipoEstuche;
     @FXML
-    private TableColumn<Object, String> colTamanio;
+    private TableColumn<Disco, String> colTamanio;
     @FXML
-    private TableColumn<Object, String> colVelocidad;
+    private TableColumn<Disco, String> colVelocidad;
     @FXML
-    private TableColumn<Object, Integer> colGramaje;
+    private TableColumn<Disco, Integer> colGramaje;
 
     @FXML
     public void initialize() {
@@ -102,9 +104,7 @@ public class Controller {
         cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
         cmbTipoEstuche.getSelectionModel().select(0);
 
-
-
-
+        colCodigo.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCodigo()));
 
 
     }
