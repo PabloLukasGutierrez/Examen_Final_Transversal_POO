@@ -1,5 +1,8 @@
 package org.example.examen_final_transversal_poo.model;
 
+import java.util.Arrays;
+import java.util.List;
+
 public class CD extends Disco implements DisponibleReserva{
 
     private int cantidadDisco;
@@ -8,7 +11,6 @@ public class CD extends Disco implements DisponibleReserva{
 
     public CD() {
     }
-
 
     public CD(int cantidadDisco, String tipoEstuche) {
         this.cantidadDisco = cantidadDisco;
@@ -26,14 +28,26 @@ public class CD extends Disco implements DisponibleReserva{
     }
 
     public void setCantidadDisco(int cantidadDisco) {
+        if (cantidadDisco < 1 || cantidadDisco > 10) {
+            throw new IllegalArgumentException("Formato de codigo invalido. tiene que ser 1 a 10");
+        }
         this.cantidadDisco = cantidadDisco;
     }
+
 
     public String getTipoEstuche() {
         return TipoEstuche;
     }
 
     public void setTipoEstuche(String tipoEstuche) {
+        if (tipoEstuche == null || tipoEstuche.trim().isEmpty()) {
+            throw new IllegalArgumentException("El tipo de estuche no puede estar vacio");
+        }
+        List<String> opcionesValidas  = Arrays.asList("Jewel Case, Digipak,Boxset");
+        if (opcionesValidas.contains(tipoEstuche)) {
+            throw new IllegalArgumentException("El tipo de estuche debe ser Jewel Case, Digipak o Boxset");
+        }
+
         TipoEstuche = tipoEstuche;
     }
 
@@ -56,8 +70,9 @@ public class CD extends Disco implements DisponibleReserva{
     public int conseguirValorCalculado() {
         int recargo = 0;
         if (cantidadDisco > 1) {
-            recargo = (cantidadDisco - 1) *2000;
+            recargo = (cantidadDisco - 1) * 2000;
         }
+        return (int) (getPrecio_base() + recargo);
     }
 
     @Override
