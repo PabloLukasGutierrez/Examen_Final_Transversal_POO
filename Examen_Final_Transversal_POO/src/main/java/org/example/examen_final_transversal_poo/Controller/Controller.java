@@ -13,6 +13,18 @@ public class Controller {
     private static final String Tipo_CD = "Cd";
     private static final String TIPO_vinilo = "Vinilo";
 
+
+    private static final String Estado_Revision = "En revisión";
+    private static final String Estado_Vitrina = "En vitrina";
+    private static final String Estado_Reservado = "Reservado";
+    private static final String Estado_Vendido = "Vendido";
+
+
+
+    private static final String Tipo_JewelCase = "Jewel Case";
+    private static final String Tipo_Digipak = "Digipak";
+    private static final String Tipo_Boxset =  "Boxset";
+
     private final Repositorio repo = new Repositorio();
     private final ObservableList<Disco> disco = FXCollections.observableArrayList();
 
@@ -83,6 +95,16 @@ public class Controller {
 
         cmbTipo.getItems().setAll("Seleccione",Tipo_CD, TIPO_vinilo);
         cmbTipo.getSelectionModel().select(0);
+
+        cmbEstado.getItems().setAll("Seleccione",Estado_Revision, Estado_Vitrina, Estado_Reservado, Estado_Vendido);
+        cmbEstado.getSelectionModel().select(0);
+
+        cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
+        cmbTipoEstuche.getSelectionModel().select(0);
+
+
+
+
 
 
     }
