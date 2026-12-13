@@ -1,6 +1,8 @@
 package org.example.examen_final_transversal_poo.model;
 
 public abstract class Disco {
+
+    protected int id_proveedor;
     protected String codigo;
     protected String titulo;
     protected String autor;
@@ -83,6 +85,14 @@ public abstract class Disco {
             throw new IllegalArgumentException("Valor ingresado en el estado es incorrecto!");
         }
         this.estado = estado;
+    }
+
+    public int getId_proveedor() {
+        return id_proveedor;
+    }
+
+    public void setId_proveedor(int id_proveedor) {
+        this.id_proveedor = id_proveedor;
     }
 
     @Override
