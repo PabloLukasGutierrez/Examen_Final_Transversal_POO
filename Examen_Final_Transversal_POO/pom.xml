@@ -89,7 +89,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                org.example.examen_final_transversal_poo/org.example.examen_final_transversal_poo.HelloApplication
+                                org.example.examen_final_transversal_poo/org.example.examen_final_transversal_poo.App
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

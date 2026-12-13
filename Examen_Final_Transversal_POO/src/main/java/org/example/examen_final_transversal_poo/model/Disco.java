@@ -64,7 +64,7 @@ public abstract class Disco {
         this.anio_lanzamiento = anio_lanzamiento;
     }
 
-    public double getPrecio_base() {
+    public int getPrecio_base() {
         return precio_base;
     }
 
@@ -79,7 +79,7 @@ public abstract class Disco {
         return estado;
     }
     public void setEstado(String estado) {
-        if(estado.isBlank() || (!estado.equals("En revisión") && !estado.equals("Reservado") && !estado.equals("Vendido"))) {
+        if(estado.isBlank() || (!estado.equals("En revisión") && !estado.equals("En vitrina") && !estado.equals("Reservado") && !estado.equals("Vendido"))) {
             throw new IllegalArgumentException("Valor ingresado en el estado es incorrecto!");
         }
         this.estado = estado;

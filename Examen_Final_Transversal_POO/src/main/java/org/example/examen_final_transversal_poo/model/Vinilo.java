@@ -8,16 +8,16 @@ public class Vinilo extends Disco implements DisponibleReserva {
 
 
     public Vinilo(int gramaje, int tamanioPulgadas, int velocidadRpm) {
-        this.gramaje = gramaje;
-        this.tamanioPulgadas = tamanioPulgadas;
-        this.velocidadRpm = velocidadRpm;
+        setGramaje(gramaje);
+        setTamanioPulgadas(tamanioPulgadas);
+        setVelocidadRpm(velocidadRpm);
     }
 
     public Vinilo(String codigo, String titulo, String autor, int anio_lanzamiento, int precio_base, int gramaje, int tamanioPulgadas, int velocidadRpm) {
         super(codigo, titulo, autor, anio_lanzamiento, precio_base);
-        this.gramaje = gramaje;
-        this.tamanioPulgadas = tamanioPulgadas;
-        this.velocidadRpm = velocidadRpm;
+        setGramaje(gramaje);
+        setTamanioPulgadas(tamanioPulgadas);
+        setVelocidadRpm(velocidadRpm);
     }
 
     public Vinilo() {
@@ -79,11 +79,15 @@ public class Vinilo extends Disco implements DisponibleReserva {
         } else if (tamanioPulgadas == 10) {
             recargo = 2500;
         }
-        return (int) (getPrecio_base() + recargo);
+        return (getPrecio_base() + recargo);
     }
 
     @Override
     public boolean estaDisponibleReserva() {
+
+        if(getEstado().equals("En vitrina") && getGramaje()<180) {
+            return true;
+        }
         return false;
     }
 }

@@ -72,11 +72,11 @@ public class CD extends Disco implements DisponibleReserva{
         if (cantidadDisco > 1) {
             recargo = (cantidadDisco - 1) * 2000;
         }
-        return (int) (getPrecio_base() + recargo);
+        return (getPrecio_base() + recargo);
     }
 
     @Override
     public boolean estaDisponibleReserva() {
-        return false;
+        return getEstado().equals("En vitrina");
     }
 }
