@@ -7,7 +7,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import org.example.examen_final_transversal_poo.model.Disco;
-import org.example.examen_final_transversal_poo.repositorio.Repositorio;
+import org.example.examen_final_transversal_poo.repositorio.RepositorioDiscos;
 
 public class Controller {
 
@@ -27,7 +27,7 @@ public class Controller {
     private static final String Tipo_Digipak = "Digipak";
     private static final String Tipo_Boxset =  "Boxset";
 
-    private final Repositorio repo = new Repositorio();
+    private final RepositorioDiscos repo = new RepositorioDiscos();
     private final ObservableList<Disco> disco = FXCollections.observableArrayList();
 
 
