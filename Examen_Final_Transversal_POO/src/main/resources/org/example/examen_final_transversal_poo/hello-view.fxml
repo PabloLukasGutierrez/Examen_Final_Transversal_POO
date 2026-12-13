@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="553.0" prefWidth="988.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="608.0" prefWidth="1103.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <Label layoutX="26.0" layoutY="14.0" prefHeight="27.0" prefWidth="213.0" text="Tienda Musical — CDPlay">
          <font>
@@ -20,30 +20,48 @@
       <Label layoutX="24.0" layoutY="128.0" text="Codigo" />
       <Label layoutX="24.0" layoutY="163.0" text="Año lanzamiento" />
       <Label layoutX="24.0" layoutY="197.0" text="Autor" />
-      <Label layoutX="24.0" layoutY="233.0" text="Label" />
-      <TableView layoutX="291.0" layoutY="73.0" prefHeight="390.0" prefWidth="683.0">
+      <Label layoutX="24.0" layoutY="233.0" text="Precio Base" />
+      <TableView layoutX="274.0" layoutY="73.0" prefHeight="390.0" prefWidth="779.0">
         <columns>
-          <TableColumn prefWidth="108.0" text="C1" />
-          <TableColumn prefWidth="101.0" text="C2" />
-            <TableColumn prefWidth="70.0" text="Column X" />
-            <TableColumn prefWidth="72.0" text="Column X" />
-            <TableColumn prefWidth="114.0" text="Column X" />
-            <TableColumn prefWidth="110.0" text="Column X" />
+          <TableColumn prefWidth="62.0" text="Codigo" />
+          <TableColumn prefWidth="79.0" text="Titulo Autor" />
+            <TableColumn prefWidth="101.0" text="Año lanzamiento" />
+            <TableColumn prefWidth="78.0" text="Precio base" />
+            <TableColumn prefWidth="57.0" text="Estado" />
+            <TableColumn prefWidth="97.0" text="Cantidad discos" />
+            <TableColumn prefWidth="86.0" text="Tipo estuche" />
+            <TableColumn prefWidth="76.0" text="Tamaño" />
+            <TableColumn prefWidth="69.0" text="Velocidad" />
+            <TableColumn prefWidth="75.0" text="Gramaje" />
         </columns>
       </TableView>
       <TextField layoutX="75.0" layoutY="124.0" />
       <TextField layoutX="123.0" layoutY="159.0" />
       <TextField layoutX="75.0" layoutY="193.0" />
-      <TextField layoutX="75.0" layoutY="229.0" />
-      <Label layoutX="27.0" layoutY="277.0" text="Datos Cd´s">
+      <TextField layoutX="89.0" layoutY="229.0" />
+      <Label layoutX="18.0" layoutY="301.0" text="Datos Cd´s">
          <font>
-            <Font size="13.0" />
+            <Font size="15.0" />
          </font>
       </Label>
       <Button layoutX="291.0" layoutY="475.0" mnemonicParsing="false" text="Editar" />
       <Button layoutX="349.0" layoutY="475.0" mnemonicParsing="false" text="Eliminar" />
-      <Label layoutX="26.0" layoutY="314.0" text="Cantidad Discos" />
-      <Label layoutX="24.0" layoutY="343.0" text="Tipo estuche" />
-      <TextField layoutX="102.0" layoutY="339.0" />
+      <Label layoutX="13.0" layoutY="332.0" text="Cantidad Discos" />
+      <Label layoutX="22.0" layoutY="367.0" text="Tipo estuche" />
+      <TextField layoutX="106.0" layoutY="328.0" />
+      <ComboBox layoutX="105.0" layoutY="363.0" prefWidth="150.0" />
+      <Label layoutX="14.0" layoutY="410.0" text="Datos Vinillo">
+         <font>
+            <Font size="15.0" />
+         </font>
+      </Label>
+      <TextField layoutX="89.0" layoutY="429.0" />
+      <TextField layoutX="89.0" layoutY="463.0" />
+      <TextField layoutX="84.0" layoutY="501.0" />
+      <Label layoutX="25.0" layoutY="268.0" text="Estado" />
+      <ComboBox layoutX="75.0" layoutY="264.0" prefWidth="150.0" />
+      <Label layoutX="29.0" layoutY="433.0" text="Tamaño" />
+      <Label layoutX="23.0" layoutY="467.0" text="Velocidad" />
+      <Label layoutX="21.0" layoutY="505.0" text="Gramaje" />
    </children>
 </Pane>
