@@ -1,4 +1,4 @@
-package org.example.examen_final_transversal_poo.Controller;
+package org.example.examen_final_transversal_poo.controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -16,7 +16,7 @@ public class Controller {
     private final Repositorio repo = new Repositorio();
     private final ObservableList<Disco> disco = FXCollections.observableArrayList();
 
-    HelperController helper = new HelperController();
+
 
 
     @FXML
