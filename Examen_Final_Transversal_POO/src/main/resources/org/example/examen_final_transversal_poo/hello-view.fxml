@@ -16,7 +16,7 @@
          </font>
       </Label>
       <Label layoutX="26.0" layoutY="91.0" text="Tipo" />
-      <ComboBox layoutX="75.0" layoutY="87.0" prefWidth="150.0" />
+      <ComboBox fx:id="cmbTipo" layoutX="75.0" layoutY="87.0" prefWidth="150.0" />
       <Label layoutX="24.0" layoutY="128.0" text="Codigo" />
       <Label layoutX="24.0" layoutY="163.0" text="Año lanzamiento" />
       <Label layoutX="24.0" layoutY="197.0" text="Autor" />
@@ -35,33 +35,34 @@
             <TableColumn prefWidth="75.0" text="Gramaje" />
         </columns>
       </TableView>
-      <TextField layoutX="75.0" layoutY="124.0" />
-      <TextField layoutX="123.0" layoutY="159.0" />
-      <TextField layoutX="75.0" layoutY="193.0" />
-      <TextField layoutX="89.0" layoutY="229.0" />
+      <TextField fx:id="txtCodigo" layoutX="75.0" layoutY="124.0" />
+      <TextField fx:id="txtAnio" layoutX="123.0" layoutY="159.0" />
+      <TextField fx:id="txtAutor" layoutX="75.0" layoutY="193.0" />
+      <TextField fx:id="txtPrecioBase" layoutX="89.0" layoutY="229.0" />
       <Label layoutX="18.0" layoutY="301.0" text="Datos Cd´s">
          <font>
             <Font size="15.0" />
          </font>
       </Label>
-      <Button layoutX="291.0" layoutY="475.0" mnemonicParsing="false" text="Editar" />
-      <Button layoutX="349.0" layoutY="475.0" mnemonicParsing="false" text="Eliminar" />
+      <Button fx:id="btnEditar" layoutX="291.0" layoutY="475.0" mnemonicParsing="false" onAction="#editar" text="Editar" />
+      <Button fx:id="btnEliminar" layoutX="349.0" layoutY="475.0" mnemonicParsing="false" onAction="#eliminar" text="Eliminar" />
       <Label layoutX="13.0" layoutY="332.0" text="Cantidad Discos" />
       <Label layoutX="22.0" layoutY="367.0" text="Tipo estuche" />
-      <TextField layoutX="106.0" layoutY="328.0" />
-      <ComboBox layoutX="105.0" layoutY="363.0" prefWidth="150.0" />
+      <TextField fx:id="txtCantidadDiscos" layoutX="106.0" layoutY="328.0" />
+      <ComboBox fx:id="cmbTipoEstuche" layoutX="105.0" layoutY="363.0" prefWidth="150.0" />
       <Label layoutX="14.0" layoutY="410.0" text="Datos Vinillo">
          <font>
             <Font size="15.0" />
          </font>
       </Label>
-      <TextField layoutX="89.0" layoutY="429.0" />
-      <TextField layoutX="89.0" layoutY="463.0" />
-      <TextField layoutX="84.0" layoutY="501.0" />
+      <TextField fx:id="txtTamanio" layoutX="89.0" layoutY="429.0" />
+      <TextField fx:id="txtVelocidad" layoutX="89.0" layoutY="463.0" />
+      <TextField fx:id="txtGramaje" layoutX="84.0" layoutY="501.0" />
       <Label layoutX="25.0" layoutY="268.0" text="Estado" />
-      <ComboBox layoutX="75.0" layoutY="264.0" prefWidth="150.0" />
+      <ComboBox fx:id="cmbEstado" layoutX="75.0" layoutY="264.0" prefWidth="150.0" />
       <Label layoutX="29.0" layoutY="433.0" text="Tamaño" />
       <Label layoutX="23.0" layoutY="467.0" text="Velocidad" />
       <Label layoutX="21.0" layoutY="505.0" text="Gramaje" />
+      <Button fx:id="btnRegistrar" layoutX="17.0" layoutY="543.0" mnemonicParsing="false" onAction="#registrar" prefHeight="25.0" prefWidth="97.0" text="Registrar" />
    </children>
 </Pane>
