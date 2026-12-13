@@ -5,10 +5,7 @@ import org.example.examen_final_transversal_poo.model.CD;
 import org.example.examen_final_transversal_poo.model.Disco;
 import org.example.examen_final_transversal_poo.model.Vinilo;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -58,7 +55,38 @@ public class DiscoDaoSQL  implements DiscoDao{
     @Override
     public void insertar(Disco disco) {
 
+        String sql ="INSERT INTO DISCO(ID_PROVEEDOR,CODIGO,TITULO,AUTOR,ANIO_LANZAMIENTO,PRECIO_BASE,ESTADO,CANTIDAD_DISCOS,TIPO_ESTUCHE,TAMANIO_PULGADA,VELOCIDAD_REPRODUCCION,GRAMAJE) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)";
+        try(Connection con = ConexionBD.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)){
+                ps.setInt(1,disco.getId_proveedor());
+                ps.setString(2,disco.getCodigo());
+                ps.setString(3,disco.getTitulo());
+                ps.setString(4,disco.getAutor());
+                ps.setInt(5,disco.getAnio_lanzamiento());
+                ps.setInt(6,disco.getPrecio_base());
+                ps.setString(7,disco.getEstado());
+                if(disco instanceof CD) {
+                    CD cd = (CD) disco;
+                    ps.setInt(8,cd.getCantidadDisco());
+                    ps.setString(9,cd.getTipoEstuche());
+                    ps.setNull(10,Types.INTEGER);
+                    ps.setNull(11,Types.INTEGER);
+                    ps.setNull(12,Types.INTEGER);
+                }else if(disco instanceof Vinilo) {
+                    Vinilo vinilo = (Vinilo) disco;
+                    ps.setNull(8,Types.INTEGER);
+                    ps.setNull(9,Types.VARCHAR);
+                    ps.setInt(10,vinilo.getTamanioPulgadas());
+                    ps.setInt(11,vinilo.getVelocidadRpm());
+                    ps.setInt(12,vinilo.getGramaje());
+                }
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException(e.getMessage(), e);
+        }
     }
+
+    
 
     @Override
     public void actualizar(Disco disco) {
