@@ -6,6 +6,7 @@ public abstract class Disco {
     protected String autor;
     protected int anio_lanzamiento;
     protected int precio_base;
+    protected String estado;
 
     public Disco() {
     }
@@ -16,6 +17,7 @@ public abstract class Disco {
         setAutor(autor);
         setAnio_lanzamiento(anio_lanzamiento);
         setPrecio_base(precio_base);
+        setEstado("En revisión");
     }
 
     public String getCodigo() {
@@ -71,6 +73,16 @@ public abstract class Disco {
             throw new IllegalArgumentException("El precio base debe ser entre 1000 y 100000 pesos!");
         }
         this.precio_base = precio_base;
+    }
+
+    public String getEstado() {
+        return estado;
+    }
+    public void setEstado(String estado) {
+        if(estado.isBlank() || (!estado.equals("En revisión") && !estado.equals("Reservado") && !estado.equals("Vendido"))) {
+            throw new IllegalArgumentException("Valor ingresado en el estado es incorrecto!");
+        }
+        this.estado = estado;
     }
 
     @Override
