@@ -86,15 +86,53 @@ public class DiscoDaoSQL  implements DiscoDao{
         }
     }
 
-    
+
 
     @Override
     public void actualizar(Disco disco) {
+
+        String sql = "UPDATE disco SET ID_PROVEEDOR=?,CODIGO=?,TITULO=?,AUTOR=?,ANIO_LANZAMIENTO=?,PRECIO_BASE=?,ESTADO=?,CANTIDAD_DISCOS=?,TIPO_ESTUCHE=?,TAMANIO_PULGADA=?,VELOCIDAD_REPRODUCCION=?,GRAMAJE=? WHERE CODIGO =?";
+
+        try(Connection con = ConexionBD.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)){
+            ps.setInt(1,disco.getId_proveedor());
+            ps.setString(2,disco.getCodigo());
+            ps.setString(3,disco.getTitulo());
+            ps.setString(4,disco.getAutor());
+            ps.setInt(5,disco.getAnio_lanzamiento());
+            ps.setInt(6,disco.getPrecio_base());
+            ps.setString(7,disco.getEstado());
+            if(disco instanceof CD) {
+                CD cd = (CD) disco;
+                ps.setInt(8,cd.getCantidadDisco());
+                ps.setString(9,cd.getTipoEstuche());
+                ps.setNull(10,Types.INTEGER);
+                ps.setNull(11,Types.INTEGER);
+                ps.setNull(12,Types.INTEGER);
+            }else if(disco instanceof Vinilo) {
+                Vinilo vinilo = (Vinilo) disco;
+                ps.setNull(8,Types.INTEGER);
+                ps.setNull(9,Types.VARCHAR);
+                ps.setInt(10,vinilo.getTamanioPulgadas());
+                ps.setInt(11,vinilo.getVelocidadRpm());
+                ps.setInt(12,vinilo.getGramaje());
+            }
+            ps.setString(13,disco.getCodigo());
+            ps.executeUpdate();
+        }catch (SQLException e){
+            throw new PersistenciaException(e.getMessage(), e);
+        }
 
     }
 
     @Override
     public void eliminar(String codigo) {
-
+        String sql = "DELETE FROM disco WHERE CODIGO =?";
+        try(Connection con = ConexionBD.getConnection();
+            PreparedStatement ps =con.prepareStatement(sql)){
+            ps.setString(1,codigo);
+        }catch (SQLException e){
+            throw new PersistenciaException(e.getMessage(), e);
+        }
     }
 }
