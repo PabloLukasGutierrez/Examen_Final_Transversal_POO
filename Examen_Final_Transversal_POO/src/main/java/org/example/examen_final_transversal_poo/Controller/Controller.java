@@ -94,6 +94,10 @@ public class Controller {
     @FXML
     private TableColumn<Disco, Integer> colGramaje;
 
+
+    private Disco discoEnEdicion;
+
+
     @FXML
     public void initialize() {
 
@@ -165,6 +169,24 @@ public class Controller {
     @FXML
     private void registrar(){
 
+    }
+
+
+    private void limpiarFormulario(){
+        discoEnEdicion = null;
+        cmbTipo.setDisable(false);
+        cmbTipo.getSelectionModel().select(0);
+        txtCodigo.clear();
+        txtAutor.clear();
+        txtAnio.clear();
+        txtPrecioBase.clear();
+        cmbEstado.getSelectionModel().select(0);
+        txtCantidadDiscos.clear();
+        cmbTipoEstuche.getSelectionModel().select(0);
+        txtTamanio.clear();
+        txtVelocidad.clear();
+        txtGramaje.clear();
+        
     }
 
 
