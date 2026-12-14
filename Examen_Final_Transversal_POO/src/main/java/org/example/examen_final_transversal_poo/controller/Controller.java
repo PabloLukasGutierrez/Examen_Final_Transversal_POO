@@ -128,6 +128,7 @@ public class Controller {
         cmbTipo.getItems().setAll("Seleccione",Tipo_CD, TIPO_vinilo);
         cmbTipo.getSelectionModel().select(0);
         cambiarTipo();
+        cmbTipo.setOnAction(e -> cambiarTipo());
 
         cmbEstado.getItems().setAll("Seleccione",Estado_Revision, Estado_Vitrina, Estado_Reservado, Estado_Vendido);
         cmbEstado.getSelectionModel().select(0);
