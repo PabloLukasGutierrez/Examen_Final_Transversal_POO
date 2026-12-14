@@ -11,6 +11,10 @@ import org.example.examen_final_transversal_poo.model.CD;
 import org.example.examen_final_transversal_poo.model.Disco;
 import org.example.examen_final_transversal_poo.model.Vinilo;
 import org.example.examen_final_transversal_poo.repositorio.RepositorioDiscos;
+import org.example.examen_final_transversal_poo.repositorio.RepositorioProveedores;
+
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.example.examen_final_transversal_poo.controller.ControllerHelper.mostrarError;
 import static org.example.examen_final_transversal_poo.controller.ControllerHelper.mostrarInfo;
@@ -34,10 +38,11 @@ public class Controller {
     private static final String Tipo_Boxset =  "Boxset";
 
     private final RepositorioDiscos repo = new RepositorioDiscos();
+    private final RepositorioProveedores repoProveedores = new RepositorioProveedores();
 
 
     private final ObservableList<Disco> discos = FXCollections.observableArrayList();
-
+    private final ObservableList<String> proveedores = FXCollections.observableArrayList();
 
 
 
@@ -119,6 +124,7 @@ public class Controller {
     @FXML
     public void initialize() {
 
+
         cmbTipo.getItems().setAll("Seleccione",Tipo_CD, TIPO_vinilo);
         cmbTipo.getSelectionModel().select(0);
 
@@ -127,6 +133,9 @@ public class Controller {
 
         cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
         cmbTipoEstuche.getSelectionModel().select(0);
+
+
+
         configurarTabla();
 
         tblDiscos.setItems(discos);
@@ -140,8 +149,11 @@ public class Controller {
             System.out.println(e.getMessage());
         }
 
-
-
+        cmbTipo.setPromptText("Seleccione un proveedor");
+        cmbProveedor.getItems().setAll(listaProveedores());
+        tblDiscos.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            mostrarProveedor();
+        });
 
     }
 
@@ -257,6 +269,23 @@ public class Controller {
     @FXML
     private void registrar(){
 
+    }
+
+    private List<String> listaProveedores(){
+        proveedores.clear();
+        for(Disco i : discos ){
+            proveedores.add(repoProveedores.listarProveedor(i.getId_proveedor()));
+        }
+        return proveedores;
+    }
+
+    private void mostrarProveedor(){
+        Disco discoSeleccionado = tblDiscos.getSelectionModel().getSelectedItem();
+        if(discoSeleccionado == null){
+            lblProveedor.setText(" ");
+        }else{
+            lblProveedor.setText(repoProveedores.listarProveedor(discoSeleccionado.getId_proveedor()));
+        }
     }
 
 
