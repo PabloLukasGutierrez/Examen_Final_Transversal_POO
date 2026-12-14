@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import org.example.examen_final_transversal_poo.dao.PersistenciaException;
 import org.example.examen_final_transversal_poo.model.CD;
 import org.example.examen_final_transversal_poo.model.Disco;
 import org.example.examen_final_transversal_poo.model.Vinilo;
@@ -30,7 +31,11 @@ public class Controller {
     private static final String Tipo_Boxset =  "Boxset";
 
     private final RepositorioDiscos repo = new RepositorioDiscos();
+<<<<<<< HEAD:Examen_Final_Transversal_POO/src/main/java/org/example/examen_final_transversal_poo/controller/Controller.java
     private final ObservableList<Disco> discoss = FXCollections.observableArrayList();
+=======
+    private final ObservableList<Disco> discos = FXCollections.observableArrayList();
+>>>>>>> 6f7cd231724c2648d31c8b30a89fca726d3a64e1:Examen_Final_Transversal_POO/src/main/java/org/example/examen_final_transversal_poo/Controller/Controller.java
 
 
 
@@ -111,6 +116,7 @@ public class Controller {
         cmbTipoEstuche.getSelectionModel().select(0);
 
         configurarTabla();
+        recargarTabla();
 
 
     }
@@ -154,6 +160,17 @@ public class Controller {
         });
 
 
+    }
+
+    private boolean recargarTabla() {
+        try {
+            repo.cargar();
+            discos.setAll(repo.listarDiscos());
+            return true;
+        } catch (PersistenciaException e) {
+            discos.clear();
+            return false;
+        }
     }
 
     @FXML
