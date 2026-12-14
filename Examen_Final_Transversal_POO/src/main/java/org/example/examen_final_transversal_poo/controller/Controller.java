@@ -142,14 +142,7 @@ public class Controller {
 
         tblDiscos.setItems(discos);
 
-        try{
-            repo.cargar();
-            discos.setAll(repo.listarDiscos());
-        }catch (PersistenciaException e){
-            System.out.println(e.getMessage());
-        }catch (IllegalArgumentException e){
-            System.out.println(e.getMessage());
-        }
+        recargarTabla();
 
         cmbTipo.setPromptText("Seleccione un proveedor");
         cmbProveedor.getItems().setAll(listaProveedores());
@@ -228,6 +221,7 @@ public class Controller {
         txtAnio.setText(String.valueOf(seleccionado.getAnio_lanzamiento()));
         txtPrecioBase.setText(String.valueOf(seleccionado.getPrecio_base()));
         cmbEstado.setValue(seleccionado.getEstado());
+        cmbProveedor.setValue(repoProveedores.listarProveedor(seleccionado.getId_proveedor()));
 
         if (seleccionado instanceof CD cd) {
             cmbTipo.setValue(Tipo_CD);
@@ -271,141 +265,132 @@ public class Controller {
 
     @FXML
     private void registrar() {
-
-        String tipo = cmbTipo.getValue();
-        if (tipo == null || "Seleccione".equals(tipo)) {
-            mostrarError("Debe seleccionar un tipo de disco (Cd o Vinilo)");
-            return;
-        }
-        String codigo = txtCodigo.getText().trim();
-        if (codigo.isEmpty()) {
-            mostrarError("Debe ingresar un codigo");
-            return;
-        }
-
-        if (discoEnEdicion == null) {
-            boolean codigoExiste = discos.stream().anyMatch(d -> d.getCodigo().equalsIgnoreCase(codigo));
-            if (codigoExiste) {
-                mostrarError("Ya existe un disco registrado con el mismo codigo ");
-                return;
-            }
-        }
-
-        String titulo = txtTitulo.getText().trim();
-        if (titulo.isEmpty()) {
-            mostrarError("Debe ingresar el titulo del album");
-            return;
-        }
-
-        String autor = txtAutor.getText().trim();
-        if (autor.isEmpty() || autor.isBlank()) {
-            mostrarError("Debe ingresar el autor");
-            return;
-        }
-
-        int anio;
-        try {
-            anio = Integer.parseInt(txtAnio.getText().trim());
-            if (anio < 1950 || anio > 2026) {
-                mostrarError("El año de lanzamiento debe estar entre 1950 y 2026");
-                return;
-            }
-        } catch (Exception e) {
-            mostrarError("El año de lanzamiento debe ser un numero entero");
-            return;
-        }
-        int precioBase;
-        try {
-            precioBase = Integer.parseInt(txtPrecioBase.getText().trim());
-            if (precioBase < 1000 || precioBase > 100000) {
-                mostrarError("El precio base debe estar entre 1.000 y 100.000");
-                return;
-            }
-        } catch (Exception e) {
-            mostrarError("El precio base debe ser un numero entero");
-            return;
-        }
-
-        String estado = cmbEstado.getValue();
-        if (estado == null || estado.equals("Seleccione")) {
-            mostrarError("Debe seleccionar un estado.");
-            return;
-        }
-
         Disco disco;
-        if (tipo.equals(Tipo_CD)) {
-            int cantidadDiscos;
-            try {
-                cantidadDiscos = Integer.parseInt(txtCantidadDiscos.getText().trim());
-                if (cantidadDiscos < 1 || cantidadDiscos > 10) {
-                    mostrarError("La cantidad de discos debe ser entre 1 y 10");
-                    return;
-                }
-            } catch (NumberFormatException e) {
-                mostrarError("La cantidad de discos debe ser un numero entero");
-                return;
-            }
-            String tipoEstuche = cmbTipoEstuche.getValue();
-            if (tipoEstuche == null || tipoEstuche.equals("Seleccione")) {
-                mostrarError("Debe seleccionar un tipo de estuche (Jewel Case, Digipak o Boxset)");
-                return;
-            }
-            disco = new CD(codigo, titulo, autor, anio, precioBase, cantidadDiscos, tipoEstuche);
-            disco.setEstado(estado);
-
-        }else {
-            int tamanioPulgadas;
-            try {
-                tamanioPulgadas = Integer.parseInt(txtTamanio.getText().trim());
-                if (tamanioPulgadas != 7 && tamanioPulgadas != 10 && tamanioPulgadas != 12) {
-                    mostrarError("El tamaño debe ser 7, 10 o 12 pulgadas");
-                    return;
-                }
-            } catch (Exception e) {
-                mostrarError("El tamaño debe ser un numero entero");
-                return;
-            }
-            int velocidad;
-            try {
-                velocidad = Integer.parseInt(txtVelocidad.getText().trim());
-                if (velocidad != 33 && velocidad != 45 && velocidad != 78) {
-                    mostrarError("La velocidad debe ser 33, 45 o 78 RPM");
-                    return;
-                }
-            } catch (Exception e) {
-                mostrarError("La velocidad debe ser un numero entero");
-                return;
-            }
-
-            int gramaje;
-            try {
-                gramaje = Integer.parseInt(txtGramaje.getText().trim());
-                if (gramaje < 120 || gramaje > 220) {
-                    mostrarError("El gramaje debe estar entre 120 y 220 gramos");
-                    return;
-                }
-            } catch (Exception e) {
-                mostrarError("El gramaje debe ser un numero entero");
-                return;
-            }
-            disco = new Vinilo(codigo, titulo, autor, anio, precioBase, gramaje,tamanioPulgadas,velocidad);
-            disco.setEstado(estado);
+        try {
+            disco = crearDiscoDesdeFormulario();
+        } catch (IllegalArgumentException e) {
+            mostrarError(e.getMessage());
+            return;
         }
+
         try {
             if (discoEnEdicion == null) {
                 repo.guardar(disco);
-                mostrarInfo("Se ha registrado el disco correctamente");
+                mostrarInfo(disco.getCodigo() +" "+ disco.getTitulo() + " registrado correctamente.");
             } else {
                 repo.actualizar(disco);
-                mostrarInfo("Se ha actualizado el disco correctamente");
+                mostrarInfo(disco.getCodigo() + " " + disco.getTitulo() + " actualizado correctamente.");
             }
-            limpiarFormulario();
-            recargarTabla();
         } catch (PersistenciaException e) {
-            e.printStackTrace();
-            mostrarError("Error de BD: " + e.getMessage());
+            mostrarError("Error al guardar la información: " + e.getMessage());
+            return;
         }
+
+        recargarTabla();
+        limpiarFormulario();
+
     }
+
+
+
+
+
+    private Disco crearDiscoDesdeFormulario() {
+        String tipo = cmbTipo.getValue();
+        String proveedor = cmbProveedor.getValue();
+        if (tipo == null) {
+            throw new IllegalArgumentException("Tipo: debe seleccionar CDS o Vinilo en los tipos!");
+        }
+        if (proveedor == null) {
+            throw new IllegalArgumentException("Proveedor: debe estar seleccionado!");
+        }
+
+        int id_proveedor = repoProveedores.buscarProveedor(proveedor);
+        String codigo = txtCodigo.getText();
+        String titulo = txtTitulo.getText();
+        String autor = txtAutor.getText();
+        int anio_lanzamento = leerAnioLanzamiento();
+        int precio_base = leerPrecioBase();
+
+        if (Tipo_CD.equals(tipo)) {
+            int cantidadDiscos = leerCantidadDiscos();
+            String tipoEstuche = cmbTipoEstuche.getValue();
+            if (tipoEstuche == null) {
+                throw new IllegalArgumentException("Debe seleccionar el tipo de estuche del CD");
+            }
+            CD cd = new CD(codigo,titulo,autor,anio_lanzamento,precio_base,cantidadDiscos,tipoEstuche);
+            cd.setId_proveedor(id_proveedor);
+            return cd;
+        }
+        Vinilo vinilo = new Vinilo(codigo,titulo,autor,anio_lanzamento,precio_base,leerGramaje(),leerTamanio(),leerVelocidad());
+        vinilo.setId_proveedor(id_proveedor);
+        return vinilo;
+    }
+
+
+    private int leerAnioLanzamiento() {
+        int anioLanzamiento;
+        try {
+            anioLanzamiento = Integer.parseInt(txtAnio.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Año de fabricación: debe ser un número entero entre 2000 y 2026.");
+        }
+        return anioLanzamiento;
+    }
+
+    private int leerPrecioBase() {
+        int precioBase;
+        try {
+            precioBase = Integer.parseInt(txtPrecioBase.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("l precio base debe ser un número entero entre 1000 y 100000 pesos!");
+        }
+        return precioBase;
+    }
+
+    private int leerCantidadDiscos() {
+        int cantidadDiscos;
+        try {
+            cantidadDiscos = Integer.parseInt(txtCantidadDiscos.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Formato de codigo invalido. tiene que ser 1 a 10  y un número entero!");
+        }
+        return cantidadDiscos;
+    }
+
+    private int leerTamanio() {
+        int tamanio;
+        try {
+            tamanio = Integer.parseInt(txtTamanio.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El tamaño debe ser 7, 10 o 12 pulgadas y debe ser un número entero");
+        }
+        return tamanio;
+    }
+
+    private int leerVelocidad() {
+        int velocidad;
+        try {
+            velocidad = Integer.parseInt(txtVelocidad.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("La velocidad de reproducción debe ser 33, 45 o 78 RPM y ser un número entero");
+        }
+        return velocidad;
+    }
+
+    private int leerGramaje() {
+        int gramaje;
+        try {
+            gramaje = Integer.parseInt(txtGramaje.getText().trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("El gramaje debe estar entre 120 y 220 y tiene que ser un número entero");
+        }
+        return gramaje;
+    }
+
+
+
+
 
     @FXML
     private void cambiarTipo() {

@@ -29,4 +29,29 @@ public class ProveedorSQL {
         }
         return "Proveedor no encontrado";
     }
+
+    public int obtenerIdPorNombreCompleto(String nombreCompleto) {
+
+        String[] partes = nombreCompleto.split(" ", 2);
+        String nombre = partes[0];
+        String apellido = partes[1];
+
+        String sql = "SELECT id_proveedor FROM proveedor WHERE PRIMER_NOMBRE = ? AND PRIMER_APELLIDO = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, nombre);
+            ps.setString(2, apellido);
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("id_proveedor");
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al buscar el ID del proveedor",e );
+        }
+        return 0;
+    }
 }
