@@ -12,4 +12,8 @@ public class RepositorioProveedores {
     public int buscarProveedor(String proveedor){
         return proveedorSQL.obtenerIdPorNombreCompleto(proveedor);
     }
+
+    public int cantidadDeProductos(int id_proveedor){
+        return proveedorSQL.contarProductosPorProveedor(id_proveedor);
+    }
 }

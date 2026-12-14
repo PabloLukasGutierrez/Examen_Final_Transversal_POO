@@ -36,7 +36,7 @@ public class ProveedorSQL {
         String nombre = partes[0];
         String apellido = partes[1];
 
-        String sql = "SELECT id_proveedor FROM proveedor WHERE PRIMER_NOMBRE = ? AND PRIMER_APELLIDO = ?";
+        String sql = "SELECT ID_PROVEEDOR FROM proveedor WHERE PRIMER_NOMBRE = ? AND PRIMER_APELLIDO = ?";
 
         try (Connection con = ConexionBD.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
@@ -51,6 +51,23 @@ public class ProveedorSQL {
             }
         } catch (SQLException e) {
             throw new PersistenciaException("Error al buscar el ID del proveedor",e );
+        }
+        return 0;
+    }
+
+    public int contarProductosPorProveedor(int idProveedor)  {
+        String sql = "SELECT COUNT(*) AS total FROM DISCO WHERE ID_PROVEEDOR = ?";
+
+        try (Connection con = ConexionBD.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, idProveedor);
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt("total");
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al contar productos del proveedor: " + e);
         }
         return 0;
     }

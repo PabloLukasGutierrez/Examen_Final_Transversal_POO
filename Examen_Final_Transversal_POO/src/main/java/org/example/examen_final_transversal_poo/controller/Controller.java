@@ -27,6 +27,7 @@ public class Controller {
 
 
     private static final String Estado_Revision = "En revisión";
+    private static final String Estado_Vitrina = "En vitrina";
     private static final String Estado_Reservado = "Reservado";
     private static final String Estado_Vendido = "Vendido";
 
@@ -129,13 +130,13 @@ public class Controller {
         cambiarTipo();
         cmbTipo.setOnAction(e -> cambiarTipo());
 
-        cmbEstado.getItems().setAll("Seleccione",Estado_Revision, Estado_Reservado, Estado_Vendido);
-        cmbEstado.getSelectionModel().select(0);
+        cmbEstado.getItems().setAll(Estado_Revision,Estado_Vitrina, Estado_Reservado, Estado_Vendido);
+        cmbEstado.setValue(Estado_Revision);
+        cmbEstado.setDisable(true);
+
 
         cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
         cmbTipoEstuche.getSelectionModel().select(0);
-
-
 
         configurarTabla();
 
@@ -143,7 +144,8 @@ public class Controller {
 
         recargarTabla();
 
-        cmbTipo.setPromptText("Seleccione un proveedor");
+        cmbProveedor.setPromptText("Seleccione un proveedor");
+        cmbProveedor.getItems().clear();
         cmbProveedor.getItems().setAll(listaProveedores());
         tblDiscos.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
             mostrarProveedor();
@@ -214,11 +216,13 @@ public class Controller {
             return;
         }
         discoEnEdicion = seleccionado;
+        txtCodigo.setDisable(true);
         txtCodigo.setText(seleccionado.getCodigo());
         txtAutor.setText(seleccionado.getAutor());
         txtTitulo.setText(seleccionado.getTitulo());
         txtAnio.setText(String.valueOf(seleccionado.getAnio_lanzamiento()));
         txtPrecioBase.setText(String.valueOf(seleccionado.getPrecio_base()));
+        cmbEstado.setDisable(false);
         cmbEstado.setValue(seleccionado.getEstado());
         cmbProveedor.setValue(repoProveedores.listarProveedor(seleccionado.getId_proveedor()));
 
@@ -234,8 +238,8 @@ public class Controller {
             txtGramaje.setText(String.valueOf(vinilo.getGramaje()));
         }
 
+
         cmbTipo.setDisable(true);
-        btnEditar.setDisable(true);
         btnRegistrar.setText("Guardar");
 
     }
@@ -258,7 +262,6 @@ public class Controller {
             limpiarFormulario();
         }
         recargarTabla();
-        btnEliminar.setDisable(true);
         mostrarInfo("Se ha eliminado el disco");
     }
 
@@ -267,12 +270,19 @@ public class Controller {
         Disco disco;
         try {
             disco = crearDiscoDesdeFormulario();
+            validarInventario();
+            proveedorValidarCantidad(disco.getId_proveedor());
+            if(disco.getEstado().equals("En vitrina") && validarDisponibleReserva(disco)){
+                disco.setEstado("En reserva");
+            }else{
+                disco.setEstado(cmbEstado.getValue());
+            }
         } catch (IllegalArgumentException e) {
             mostrarError(e.getMessage());
             return;
         }
-
         try {
+
             if (discoEnEdicion == null) {
                 repo.guardar(disco);
                 mostrarInfo(disco.getCodigo() +" "+ disco.getTitulo() + " registrado correctamente.");
@@ -284,14 +294,11 @@ public class Controller {
             mostrarError("Error al guardar la información: " + e.getMessage());
             return;
         }
-
+        cmbEstado.setValue(Estado_Revision);
+        cmbEstado.setDisable(true);
         recargarTabla();
         limpiarFormulario();
-
     }
-
-
-
 
 
     private Disco crearDiscoDesdeFormulario() {
@@ -332,7 +339,7 @@ public class Controller {
         try {
             anioLanzamiento = Integer.parseInt(txtAnio.getText().trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Año de fabricación: debe ser un número entero entre 2000 y 2026.");
+            throw new IllegalArgumentException("Año de fabricación: debe ser un número entero entre 1950 y 2026.");
         }
         return anioLanzamiento;
     }
@@ -410,7 +417,11 @@ public class Controller {
     private List<String> listaProveedores(){
         proveedores.clear();
         for(Disco i : discos ){
-            proveedores.add(repoProveedores.listarProveedor(i.getId_proveedor()));
+            String nombreProveedor = repoProveedores.listarProveedor(i.getId_proveedor());
+
+            if (nombreProveedor != null && !proveedores.contains(nombreProveedor)) {
+                proveedores.add(nombreProveedor);
+            }
         }
         return proveedores;
     }
@@ -424,7 +435,38 @@ public class Controller {
         }
     }
 
+    private void validarInventario(){
+        int contadorCDS=0;
+        int contadorVinilos=0;
+        for(Disco i : discos){
+            if(i instanceof CD && !i.getEstado().equals("Vendido")){
+                contadorCDS+=1;
+            }else if(i instanceof Vinilo && !i.getEstado().equals("Vendido")){
+                contadorVinilos+=1;
+            }
+        }
+        if (contadorCDS > 8 || contadorVinilos > 6){
+            throw new IllegalArgumentException("No puede haber más de 8 CDS o más de 6 Vinilos en el inventario");
+        }
+    }
 
+
+    private void proveedorValidarCantidad(int id_proveedor) {
+        if(repoProveedores.cantidadDeProductos(id_proveedor) >4){
+            throw new IllegalArgumentException("Un proveedor no puede tener más de 4 productos");
+        }
+    }
+
+    private boolean validarDisponibleReserva(Disco disco) {
+        if(disco instanceof CD && ((CD) disco).estaDisponibleReserva()){
+            return true;
+        }else if(disco instanceof Vinilo && ((Vinilo) disco).estaDisponibleReserva()){
+            return true;
+        }else{
+            throw new IllegalArgumentException("El disco tiene que estar en vitrina para ser Reservado");
+        }
+
+    }
 
     private void limpiarFormulario(){
         discoEnEdicion = null;
@@ -442,7 +484,10 @@ public class Controller {
         txtTamanio.clear();
         txtVelocidad.clear();
         txtGramaje.clear();
+        txtCodigo.setDisable(false);
         cmbProveedor.getSelectionModel().clearSelection();
+        cmbEstado.setValue(Estado_Revision);
+        cmbEstado.setDisable(true);
 
     }
 
