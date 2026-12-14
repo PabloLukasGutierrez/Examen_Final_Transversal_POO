@@ -12,6 +12,9 @@ import org.example.examen_final_transversal_poo.model.Disco;
 import org.example.examen_final_transversal_poo.model.Vinilo;
 import org.example.examen_final_transversal_poo.repositorio.RepositorioDiscos;
 
+import static org.example.examen_final_transversal_poo.controller.ControllerHelper.mostrarError;
+import static org.example.examen_final_transversal_poo.controller.ControllerHelper.mostrarInfo;
+
 public class Controller {
 
 
@@ -34,6 +37,8 @@ public class Controller {
 
 
     private final ObservableList<Disco> discos = FXCollections.observableArrayList();
+
+
 
 
 
@@ -197,12 +202,56 @@ public class Controller {
 
     @FXML
     private void editar(){
+        Disco seleccionado = tblDiscos.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarError("Debe seleccionar un disco de la tabla para editarlo.");
+            return;
+        }
+        discoEnEdicion = seleccionado;
+        txtCodigo.setText(seleccionado.getCodigo());
+        txtAutor.setText(seleccionado.getAutor());
+        txtTitulo.setText(seleccionado.getTitulo());
+        txtAnio.setText(String.valueOf(seleccionado.getAnio_lanzamiento()));
+        txtPrecioBase.setText(String.valueOf(seleccionado.getPrecio_base()));
+        cmbEstado.setValue(seleccionado.getEstado());
+
+        if (seleccionado instanceof CD cd) {
+            cmbTipo.setValue(Tipo_CD);
+            txtCantidadDiscos.setText(String.valueOf(cd.getCantidadDisco()));
+            cmbTipoEstuche.setValue(cd.getTipoEstuche());
+
+        }else if  (seleccionado instanceof Vinilo vinilo) {
+            cmbTipo.setValue(TIPO_vinilo);
+            txtTamanio.setText(String.valueOf(vinilo.getTamanioPulgadas()));
+            txtVelocidad.setText(String.valueOf(vinilo.getVelocidadRpm()));
+            txtGramaje.setText(String.valueOf(vinilo.getGramaje()));
+        }
+
+        cmbTipo.setDisable(true);
+        btnRegistrar.setText("Guardar");
 
     }
 
     @FXML
     private void eliminar(){
+        Disco seleccionado = tblDiscos.getSelectionModel().getSelectedItem();
+        if(seleccionado == null){
+            mostrarError("Debe seleccionar un disco en la tabla para eliminar");
+            return;
+        }
+        try{
+            repo.eliminar(seleccionado.getCodigo());
 
+        }catch (PersistenciaException e){
+            mostrarError("Error al eliminar el disco");
+            return;
+        }
+        if (seleccionado == discoEnEdicion){
+            limpiarFormulario();
+        }
+        recargarTabla();
+        btnEliminar.setDisable(true);
+        mostrarInfo("Se ha eliminado el disco");
     }
 
     @FXML
@@ -212,13 +261,10 @@ public class Controller {
 
 
 
-
-
-
-
     private void limpiarFormulario(){
         discoEnEdicion = null;
         cmbTipo.setDisable(false);
+        btnRegistrar.setText("Registrar");
         cmbTipo.getSelectionModel().select(0);
         txtCodigo.clear();
         txtAutor.clear();
