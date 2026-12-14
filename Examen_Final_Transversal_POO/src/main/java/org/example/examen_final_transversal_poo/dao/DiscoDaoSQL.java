@@ -16,9 +16,9 @@ public class DiscoDaoSQL  implements DiscoDao{
         String sql = "SELECT * FROM DISCO";
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();){
+            ResultSet rs = ps.executeQuery()){
             while(rs.next()) {
-                if (rs.getString("CODIGO").startsWith("CDS-")) {
+                if (rs.getString("CODIGO").startsWith("DSC-")) {
                     CD cd = new CD();
                     cd.setCodigo(rs.getString("CODIGO"));
                     cd.setTitulo(rs.getString("TITULO"));
@@ -30,7 +30,7 @@ public class DiscoDaoSQL  implements DiscoDao{
                     cd.setTipoEstuche(rs.getString("TIPO_ESTUCHE"));
                     cd.setId_proveedor(rs.getInt("ID_PROVEEDOR"));
                     discos.add(cd);
-                }else {
+                }else if (rs.getString("CODIGO").startsWith("VIN-")) {
                     Vinilo vinilo = new Vinilo();
                     vinilo.setCodigo(rs.getString("CODIGO"));
                     vinilo.setTitulo(rs.getString("TITULO"));
@@ -38,9 +38,9 @@ public class DiscoDaoSQL  implements DiscoDao{
                     vinilo.setAnio_lanzamiento(rs.getInt("ANIO_LANZAMIENTO"));
                     vinilo.setEstado(rs.getString("ESTADO"));
                     vinilo.setPrecio_base(rs.getInt("PRECIO_BASE"));
-                    vinilo.setTamanioPulgadas(rs.getInt("TAMANIO_PULGADAS"));
+                    vinilo.setTamanioPulgadas(rs.getInt("TAMANIO_PULGADA"));
                     vinilo.setGramaje(rs.getInt("GRAMAJE"));
-                    vinilo.setVelocidadRpm(rs.getInt("VELOCIDADRPM"));
+                    vinilo.setVelocidadRpm(rs.getInt("VELOCIDAD_REPRODUCCION"));
                     vinilo.setId_proveedor(rs.getInt("ID_PROVEEDOR"));
                     discos.add(vinilo);
                 }

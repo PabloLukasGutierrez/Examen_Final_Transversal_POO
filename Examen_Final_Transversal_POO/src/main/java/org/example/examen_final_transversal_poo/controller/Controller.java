@@ -51,6 +51,8 @@ public class Controller {
     private TextField txtPrecioBase;
     @FXML
     private ComboBox<String> cmbEstado;
+    @FXML
+    private ComboBox<String> cmbProveedor;
 
 
     @FXML
@@ -65,6 +67,11 @@ public class Controller {
     private TextField txtVelocidad;
     @FXML
     private TextField txtGramaje;
+    @FXML
+    private TextField txtTitulo;
+
+    @FXML
+    private Label lblProveedor;
 
 
     @FXML
@@ -115,10 +122,20 @@ public class Controller {
 
         cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
         cmbTipoEstuche.getSelectionModel().select(0);
-
         configurarTabla();
-        recargarTabla();
+
         tblDiscos.setItems(discos);
+
+        try{
+            repo.cargar();
+            discos.setAll(repo.listarDiscos());
+        }catch (PersistenciaException e){
+            System.out.println(e.getMessage());
+        }catch (IllegalArgumentException e){
+            System.out.println(e.getMessage());
+        }
+
+
 
 
     }
@@ -147,7 +164,9 @@ public class Controller {
             if (c.getValue() instanceof Vinilo vinilo) {
                 return new SimpleObjectProperty<>(vinilo.getTamanioPulgadas());
             }
+
             return new SimpleObjectProperty<>(null);
+
         });
         colVelocidad.setCellValueFactory(c -> {
             if (c.getValue() instanceof Vinilo vinilo) {

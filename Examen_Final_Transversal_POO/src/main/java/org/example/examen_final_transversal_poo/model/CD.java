@@ -40,12 +40,8 @@ public class CD extends Disco implements DisponibleReserva{
     }
 
     public void setTipoEstuche(String tipoEstuche) {
-        if (tipoEstuche == null || tipoEstuche.trim().isEmpty()) {
-            throw new IllegalArgumentException("El tipo de estuche no puede estar vacio");
-        }
-        List<String> opcionesValidas  = Arrays.asList("Jewel Case, Digipak,Boxset");
-        if (!opcionesValidas.contains(tipoEstuche)) {
-            throw new IllegalArgumentException("El tipo de estuche debe ser Jewel Case, Digipak o Boxset");
+        if(tipoEstuche.isBlank() || (!tipoEstuche.equals("Jewel Case") && !tipoEstuche.equals("Digipak") && !tipoEstuche.equals("Boxset"))) {
+            throw new IllegalArgumentException("Valor ingresado en el tipo de estuche es incorrecto. tiene que ser Jewel Case, Digipak o Boxset");
         }
 
         TipoEstuche = tipoEstuche;

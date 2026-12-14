@@ -27,7 +27,7 @@ public abstract class Disco {
     }
 
     public void setCodigo(String codigo) {
-        if(codigo.isBlank() || !codigo.matches("^DSC|VIN-\\d{4}$")){
+        if(codigo.isBlank() || !codigo.matches("^(DSC|VIN)-\\d{4}$")){
             throw new IllegalArgumentException("Formato de codigo invalido. tiene que ser DSC-xxxx o VIN-xxxx");
         }
         this.codigo = codigo;
