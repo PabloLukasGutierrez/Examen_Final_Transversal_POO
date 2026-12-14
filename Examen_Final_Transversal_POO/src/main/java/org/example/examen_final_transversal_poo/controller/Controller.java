@@ -1,4 +1,4 @@
-package org.example.examen_final_transversal_poo.Controller;
+package org.example.examen_final_transversal_poo.controller;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -31,11 +31,10 @@ public class Controller {
     private static final String Tipo_Boxset =  "Boxset";
 
     private final RepositorioDiscos repo = new RepositorioDiscos();
-<<<<<<< HEAD:Examen_Final_Transversal_POO/src/main/java/org/example/examen_final_transversal_poo/controller/Controller.java
-    private final ObservableList<Disco> discoss = FXCollections.observableArrayList();
-=======
+
+
     private final ObservableList<Disco> discos = FXCollections.observableArrayList();
->>>>>>> 6f7cd231724c2648d31c8b30a89fca726d3a64e1:Examen_Final_Transversal_POO/src/main/java/org/example/examen_final_transversal_poo/Controller/Controller.java
+
 
 
 
