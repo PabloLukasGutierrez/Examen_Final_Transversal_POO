@@ -6,6 +6,7 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import org.example.examen_final_transversal_poo.dao.PersistenciaException;
 import org.example.examen_final_transversal_poo.model.CD;
 import org.example.examen_final_transversal_poo.model.Disco;
 import org.example.examen_final_transversal_poo.model.Vinilo;
@@ -30,7 +31,7 @@ public class Controller {
     private static final String Tipo_Boxset =  "Boxset";
 
     private final RepositorioDiscos repo = new RepositorioDiscos();
-    private final ObservableList<Disco> disco = FXCollections.observableArrayList();
+    private final ObservableList<Disco> discos = FXCollections.observableArrayList();
 
 
 
@@ -111,6 +112,7 @@ public class Controller {
         cmbTipoEstuche.getSelectionModel().select(0);
 
         configurarTabla();
+        recargarTabla();
 
 
     }
@@ -154,6 +156,17 @@ public class Controller {
         });
 
 
+    }
+
+    private boolean recargarTabla() {
+        try {
+            repo.cargar();
+            discos.setAll(repo.listarDiscos());
+            return true;
+        } catch (PersistenciaException e) {
+            discos.clear();
+            return false;
+        }
     }
 
     @FXML
