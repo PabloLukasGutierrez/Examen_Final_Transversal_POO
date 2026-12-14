@@ -30,7 +30,7 @@ public class Controller {
     private static final String Tipo_Boxset =  "Boxset";
 
     private final RepositorioDiscos repo = new RepositorioDiscos();
-    private final ObservableList<Disco> disco = FXCollections.observableArrayList();
+    private final ObservableList<Disco> discoss = FXCollections.observableArrayList();
 
 
 
@@ -172,6 +172,11 @@ public class Controller {
     }
 
 
+
+
+
+
+
     private void limpiarFormulario(){
         discoEnEdicion = null;
         cmbTipo.setDisable(false);
@@ -186,8 +191,10 @@ public class Controller {
         txtTamanio.clear();
         txtVelocidad.clear();
         txtGramaje.clear();
-        
+
     }
+
+
 
 
 
