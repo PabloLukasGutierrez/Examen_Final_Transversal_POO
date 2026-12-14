@@ -1,4 +1,4 @@
-package org.example.examen_final_transversal_poo.controller;
+package org.example.examen_final_transversal_poo.Controller;
 
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
@@ -77,9 +77,11 @@ public class Controller {
     @FXML
     private TableColumn<Disco, String> colCodigo;
     @FXML
+    private TableColumn<Disco, String> colTitulo;
+    @FXML
     private TableColumn<Disco, String> colAutor;
     @FXML
-    private TableColumn<Disco, Integer> colAnio;
+    private TableColumn<Disco, Integer> colAnioLanzamiento;
     @FXML
     private TableColumn<Disco, Integer> colPrecioCalculado;
     @FXML
@@ -113,6 +115,7 @@ public class Controller {
 
         configurarTabla();
         recargarTabla();
+        tblDiscos.setItems(discos);
 
 
     }
@@ -120,8 +123,9 @@ public class Controller {
     private void configurarTabla(){
 
         colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
+        colTitulo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getTitulo()));
         colAutor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAutor()));
-        colAnio.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getAnio_lanzamiento()));
+        colAnioLanzamiento.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getAnio_lanzamiento()));
         colPrecioCalculado.setCellValueFactory(c-> new SimpleObjectProperty<>(c.getValue().conseguirValorCalculado()));
         colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
         colCantidadDiscos.setCellValueFactory(c-> {

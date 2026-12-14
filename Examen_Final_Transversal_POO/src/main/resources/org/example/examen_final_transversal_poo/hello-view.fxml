@@ -4,7 +4,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="608.0" prefWidth="1103.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examen_final_transversal_poo.controller.Controller">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="608.0" prefWidth="1103.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="org.example.examen_final_transversal_poo.Controller.Controller">
    <children>
       <Label layoutX="26.0" layoutY="14.0" prefHeight="27.0" prefWidth="213.0" text="Tienda Musical — CDPlay">
          <font>
@@ -21,18 +21,19 @@
       <Label layoutX="24.0" layoutY="163.0" text="Año lanzamiento" />
       <Label layoutX="24.0" layoutY="197.0" text="Autor" />
       <Label layoutX="24.0" layoutY="233.0" text="Precio Base" />
-      <TableView fx:id="tblDisco" layoutX="274.0" layoutY="73.0" prefHeight="390.0" prefWidth="779.0">
+      <TableView fx:id="tblDiscos" layoutX="274.0" layoutY="73.0" prefHeight="390.0" prefWidth="779.0">
         <columns>
           <TableColumn fx:id="colCodigo" prefWidth="62.0" text="Codigo" />
-          <TableColumn fx:id="colTituloAutor" prefWidth="79.0" text="Titulo Autor" />
+          <TableColumn fx:id="colTitulo" prefWidth="79.0" text="Titulo" />
+            <TableColumn fx:id="colAutor" prefWidth="79.0" text="Autor" />
             <TableColumn fx:id="colAnioLanzamiento" prefWidth="99.60000610351562" text="Año lanzamiento" />
             <TableColumn fx:id="colPrecioCalculado" prefWidth="95.5999755859375" text="Precio calculado" />
             <TableColumn fx:id="colEstado" prefWidth="42.60003662109375" text="Estado" />
             <TableColumn fx:id="colCantidadDiscos" prefWidth="97.0" text="Cantidad discos" />
             <TableColumn fx:id="colTipoEstuche" prefWidth="86.0" text="Tipo estuche" />
-            <TableColumn fx:id="tblTamanio" prefWidth="76.0" text="Tamaño" />
-            <TableColumn fx:id="tblVelocidad" prefWidth="69.0" text="Velocidad" />
-            <TableColumn fx:id="tblGramaje" prefWidth="75.0" text="Gramaje" />
+            <TableColumn fx:id="colTamanio" prefWidth="76.0" text="Tamaño" />
+            <TableColumn fx:id="colVelocidad" prefWidth="69.0" text="Velocidad" />
+            <TableColumn fx:id="colGramaje" prefWidth="75.0" text="Gramaje" />
         </columns>
       </TableView>
       <TextField fx:id="txtCodigo" layoutX="75.0" layoutY="124.0" />
