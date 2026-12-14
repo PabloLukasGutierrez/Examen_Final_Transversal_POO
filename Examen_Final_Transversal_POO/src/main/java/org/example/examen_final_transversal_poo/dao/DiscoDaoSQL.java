@@ -131,6 +131,7 @@ public class DiscoDaoSQL  implements DiscoDao{
         try(Connection con = ConexionBD.getConnection();
             PreparedStatement ps =con.prepareStatement(sql)){
             ps.setString(1,codigo);
+            ps.executeUpdate();
         }catch (SQLException e){
             throw new PersistenciaException(e.getMessage(), e);
         }

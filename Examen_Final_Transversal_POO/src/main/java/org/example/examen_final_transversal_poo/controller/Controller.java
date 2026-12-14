@@ -27,7 +27,6 @@ public class Controller {
 
 
     private static final String Estado_Revision = "En revisión";
-    private static final String Estado_Vitrina = "En vitrina";
     private static final String Estado_Reservado = "Reservado";
     private static final String Estado_Vendido = "Vendido";
 
@@ -130,7 +129,7 @@ public class Controller {
         cambiarTipo();
         cmbTipo.setOnAction(e -> cambiarTipo());
 
-        cmbEstado.getItems().setAll("Seleccione",Estado_Revision, Estado_Vitrina, Estado_Reservado, Estado_Vendido);
+        cmbEstado.getItems().setAll("Seleccione",Estado_Revision, Estado_Reservado, Estado_Vendido);
         cmbEstado.getSelectionModel().select(0);
 
         cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
@@ -434,6 +433,7 @@ public class Controller {
         btnRegistrar.setText("Registrar");
         txtCodigo.clear();
         txtAutor.clear();
+        txtTitulo.clear();
         txtAnio.clear();
         txtPrecioBase.clear();
         cmbEstado.getSelectionModel().select(0);
@@ -442,6 +442,7 @@ public class Controller {
         txtTamanio.clear();
         txtVelocidad.clear();
         txtGramaje.clear();
+        cmbProveedor.getSelectionModel().clearSelection();
 
     }
 
