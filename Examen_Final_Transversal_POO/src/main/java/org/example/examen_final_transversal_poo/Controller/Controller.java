@@ -6,7 +6,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import org.example.examen_final_transversal_poo.model.CD;
 import org.example.examen_final_transversal_poo.model.Disco;
+import org.example.examen_final_transversal_poo.model.Vinilo;
 import org.example.examen_final_transversal_poo.repositorio.RepositorioDiscos;
 
 public class Controller {
@@ -78,7 +80,7 @@ public class Controller {
     @FXML
     private TableColumn<Disco, Integer> colAnio;
     @FXML
-    private TableColumn<Disco, Double> colPrecioBase;
+    private TableColumn<Disco, Integer> colPrecioCalculado;
     @FXML
     private TableColumn<Disco, String> colEstado;
     @FXML
@@ -86,9 +88,9 @@ public class Controller {
     @FXML
     private TableColumn<Disco, String> colTipoEstuche;
     @FXML
-    private TableColumn<Disco, String> colTamanio;
+    private TableColumn<Disco, Integer> colTamanio;
     @FXML
-    private TableColumn<Disco, String> colVelocidad;
+    private TableColumn<Disco, Integer> colVelocidad;
     @FXML
     private TableColumn<Disco, Integer> colGramaje;
 
@@ -104,7 +106,48 @@ public class Controller {
         cmbTipoEstuche.getItems().setAll("Seleccione",Tipo_JewelCase, Tipo_Digipak, Tipo_Boxset);
         cmbTipoEstuche.getSelectionModel().select(0);
 
-        colCodigo.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getCodigo()));
+        configurarTabla();
+
+
+    }
+
+    private void configurarTabla(){
+
+        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getCodigo()));
+        colAutor.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getAutor()));
+        colAnio.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getAnio_lanzamiento()));
+        colPrecioCalculado.setCellValueFactory(c-> new SimpleObjectProperty<>(c.getValue().conseguirValorCalculado()));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getEstado()));
+        colCantidadDiscos.setCellValueFactory(c-> {
+            if(c.getValue() instanceof  CD cd){
+                return new SimpleObjectProperty<>(cd.getCantidadDisco());
+            }
+            return new SimpleObjectProperty<>(null);
+        });
+        colTipoEstuche.setCellValueFactory(c -> {
+            if (c.getValue() instanceof CD cd) {
+                return new SimpleStringProperty(cd.getTipoEstuche());
+            }
+            return new SimpleStringProperty(" ");
+        });
+        colTamanio.setCellValueFactory(c -> {
+            if (c.getValue() instanceof Vinilo vinilo) {
+                return new SimpleObjectProperty<>(vinilo.getTamanioPulgadas());
+            }
+            return new SimpleObjectProperty<>(null);
+        });
+        colVelocidad.setCellValueFactory(c -> {
+            if (c.getValue() instanceof Vinilo vinilo) {
+                return new SimpleObjectProperty<>(vinilo.getVelocidadRpm());
+            }
+            return new SimpleObjectProperty<>(null);
+        });
+        colGramaje.setCellValueFactory(c -> {
+            if (c.getValue() instanceof Vinilo vinilo) {
+                return new SimpleObjectProperty<>(vinilo.getGramaje());
+            }
+            return new SimpleObjectProperty<>(null);
+        });
 
 
     }
