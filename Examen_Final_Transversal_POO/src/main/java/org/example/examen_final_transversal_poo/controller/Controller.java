@@ -238,7 +238,7 @@ public class Controller {
             txtGramaje.setText(String.valueOf(vinilo.getGramaje()));
         }
 
-
+        cambiarTipo();
         cmbTipo.setDisable(true);
         btnRegistrar.setText("Guardar");
 
@@ -270,12 +270,26 @@ public class Controller {
         Disco disco;
         try {
             disco = crearDiscoDesdeFormulario();
-            validarInventario();
-            proveedorValidarCantidad(disco.getId_proveedor());
-            if(disco.getEstado().equals("En vitrina") && validarDisponibleReserva(disco)){
-                disco.setEstado("En reserva");
-            }else{
-                disco.setEstado(cmbEstado.getValue());
+            if(discoEnEdicion == null){
+                validarInventario(disco);
+                proveedorValidarCantidad(disco.getId_proveedor());
+            }else if (discoEnEdicion.getId_proveedor() != disco.getId_proveedor()) {
+                proveedorValidarCantidad(disco.getId_proveedor());
+            }
+
+            if (discoEnEdicion != null) {
+                String estadoNuevo = cmbEstado.getValue();
+                String estadoAnterior = discoEnEdicion.getEstado();
+
+                if (Estado_Reservado.equals(estadoNuevo)) {
+
+                    if (!Estado_Vitrina.equals(estadoAnterior) && !Estado_Reservado.equals(estadoAnterior)) {
+                        throw new IllegalArgumentException("Solo los discos que están 'En vitrina' pueden ser reservados.");
+                    }
+                    disco.setEstado(estadoAnterior);
+                    validarDisponibleReserva(disco);
+                }
+                disco.setEstado(estadoNuevo);
             }
         } catch (IllegalArgumentException e) {
             mostrarError(e.getMessage());
@@ -304,7 +318,7 @@ public class Controller {
     private Disco crearDiscoDesdeFormulario() {
         String tipo = cmbTipo.getValue();
         String proveedor = cmbProveedor.getValue();
-        if (tipo == null) {
+        if (tipo == null || "Seleccione".equals(tipo)) {
             throw new IllegalArgumentException("Tipo: debe seleccionar CDS o Vinilo en los tipos!");
         }
         if (proveedor == null) {
@@ -321,7 +335,7 @@ public class Controller {
         if (Tipo_CD.equals(tipo)) {
             int cantidadDiscos = leerCantidadDiscos();
             String tipoEstuche = cmbTipoEstuche.getValue();
-            if (tipoEstuche == null) {
+            if (tipoEstuche == null || "Seleccione".equals(tipoEstuche)) {
                 throw new IllegalArgumentException("Debe seleccionar el tipo de estuche del CD");
             }
             CD cd = new CD(codigo,titulo,autor,anio_lanzamento,precio_base,cantidadDiscos,tipoEstuche);
@@ -435,38 +449,40 @@ public class Controller {
         }
     }
 
-    private void validarInventario(){
-        int contadorCDS=0;
-        int contadorVinilos=0;
-        for(Disco i : discos){
-            if(i instanceof CD && !i.getEstado().equals("Vendido")){
-                contadorCDS+=1;
-            }else if(i instanceof Vinilo && !i.getEstado().equals("Vendido")){
-                contadorVinilos+=1;
+    private void validarInventario(Disco nuevoDisco) {
+        int contadorCDS = 0;
+        int contadorVinilos = 0;
+        for (Disco i : discos) {
+            if (i instanceof CD && !Estado_Vendido.equals(i.getEstado())) {
+                contadorCDS++;
+            } else if (i instanceof Vinilo && !Estado_Vendido.equals(i.getEstado())) {
+                contadorVinilos++;
             }
         }
-        if (contadorCDS > 8 || contadorVinilos > 6){
-            throw new IllegalArgumentException("No puede haber más de 8 CDS o más de 6 Vinilos en el inventario");
+        if (nuevoDisco instanceof CD && contadorCDS >= 8) {
+            throw new IllegalArgumentException("No puede haber más de 8 CDs en el inventario.");
+        }
+        if (nuevoDisco instanceof Vinilo && contadorVinilos >= 6) {
+            throw new IllegalArgumentException("No puede haber más de 6 Vinilos en el inventario.");
         }
     }
 
 
     private void proveedorValidarCantidad(int id_proveedor) {
-        if(repoProveedores.cantidadDeProductos(id_proveedor) >4){
+        if(repoProveedores.cantidadDeProductos(id_proveedor) >=4){
             throw new IllegalArgumentException("Un proveedor no puede tener más de 4 productos");
         }
     }
 
-    private boolean validarDisponibleReserva(Disco disco) {
-        if(disco instanceof CD && ((CD) disco).estaDisponibleReserva()){
-            return true;
-        }else if(disco instanceof Vinilo && ((Vinilo) disco).estaDisponibleReserva()){
-            return true;
-        }else{
-            throw new IllegalArgumentException("El disco tiene que estar en vitrina para ser Reservado");
+    private void validarDisponibleReserva(Disco disco) {
+        if (disco instanceof CD cd && !cd.estaDisponibleReserva()) {
+            throw new IllegalArgumentException("El CD debe estar 'En vitrina' para ser reservado.");
         }
-
+        if (disco instanceof Vinilo vinilo && !vinilo.estaDisponibleReserva()) {
+            throw new IllegalArgumentException("El Vinilo debe estar 'En vitrina' y tener un gramaje menor a 180g para ser reservado.");
+        }
     }
+
 
     private void limpiarFormulario(){
         discoEnEdicion = null;
